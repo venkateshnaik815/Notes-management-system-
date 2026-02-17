@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Edit Note</h2>
+
+<div class="card p-4">
+    <form method="POST">
+        <input name="title" class="form-control mb-3" value="{{ note.title }}">
+        <textarea name="content" rows="6" class="form-control mb-3">{{ note.content }}</textarea>
+
+        <button class="btn btn-custom">Update</button>
+        <a href="/viewall" class="btn btn-light">Cancel</a>
+    </form>
+</div>
+
+{% endblock %}

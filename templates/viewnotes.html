@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-3">Your Notes</h2>
+
+<a href="/addnote" class="btn btn-custom mb-3">+ Add Note</a>
+
+{% if notes %}
+<div class="row">
+    {% for n in notes %}
+    <div class="col-md-4 mb-3">
+        <div class="card p-3">
+            <h5>{{ n.title }}</h5>
+            <p>{{ n.content[:100] }}...</p>
+            <a href="/viewnotes/{{ n.id }}" class="btn btn-dark btn-sm">View</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-info">
+    No notes yet.
+</div>
+{% endif %}
+
+{% endblock %}

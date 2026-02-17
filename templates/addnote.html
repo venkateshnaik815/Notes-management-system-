@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-3">Add New Note</h2>
+
+<div class="card p-4">
+    <form method="POST">
+        <input name="title" class="form-control mb-3" placeholder="Note Title">
+        <textarea name="content" rows="5" class="form-control mb-3" placeholder="Note Content"></textarea>
+
+        <button class="btn btn-custom">Save Note</button>
+        <a href="/viewall" class="btn btn-light">Cancel</a>
+    </form>
+</div>
+
+{% endblock %}

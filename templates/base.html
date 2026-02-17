@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Notes App</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #d34c70, #2a7b7b);
+            min-height: 100vh;
+            color: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+        body.dark-mode {
+            background: linear-gradient(135deg, #0f0f0f, #222);
+            color: #ddd;
+        }
+
+        .navbar {
+            background-color: blue;
+        }
+
+        body.dark-mode .navbar {
+            background: linear-gradient(135deg, #2b2b2b, #1c1c1c);
+        }
+
+        .card {
+            border-radius: 15px;
+            background: white;
+            color: black;
+        }
+
+        body.dark-mode .card {
+            background: #2b2b2b;
+            color: #ddd;
+            border: 1px solid #444;
+        }
+
+        .btn-custom {
+            background: #ffcc00;
+            color: #000;
+            border-radius: 50px;
+            font-weight: bold;
+        }
+
+        body.dark-mode .btn-custom {
+            background: #d4a700;
+        }
+
+        footer {
+            margin-top: auto;
+            background: linear-gradient(135deg, #43a6ad, #e643ba);
+        }
+
+        body.dark-mode footer {
+            background: #1c1c1c;
+        }
+    </style>
+
+    <script>
+        function toggleDarkMode() {
+            document.body.classList.toggle("dark-mode");
+        }
+    </script>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg px-3 mb-4 text-light">
+    <a class="navbar-brand fw-bold fs-3 text-white" href="/">Notes App</a>
+
+    <div class="ms-auto d-flex align-items-center">
+        <button onclick="toggleDarkMode()" class="btn btn-sm btn-light me-3">🌙</button>
+        {% if session.username %}
+            <span class="me-3">Hello, {{ session.username }}</span>
+            <a href="/logout" class="btn btn-danger btn-sm">Logout</a>
+        {% endif %}
+    </div>
+</nav>
+
+<div class="container">
+    {% with messages = get_flashed_messages(with_categories=True) %}
+        {% for cat, msg in messages %}
+            <div class="alert alert-{{ cat }}">
+                {{ msg }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    {% block content %}
+    {% endblock %}
+</div>
+
+<footer class="text-light mt-auto py-3">
+    <div class="container text-center">
+        <p class="mb-1">
+            © {{ 2025 }} <strong>Venkatesh Naik</strong>. All rights reserved.
+        </p>
+        <p class="small mb-0">
+            Built with ❤️ using Flask + MySQL
+        </p>
+    </div>
+</footer>
+
+</body>
+</html>
